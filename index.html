@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Mulok - Surah An-Naba'</title>
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --danger: #dc3545;
+            --success: #198754;
+            --bg: #f4f6f9;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 15px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        h2, h3 { color: #1a252f; text-align: center; }
+        .arabic {
+            font-size: 22px;
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            direction: rtl;
+            background: #f8f9fa;
+            padding: 10px;
+            border-right: 4px solid var(--primary);
+            margin: 10px 0;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        textarea { height: 90px; resize: vertical; }
+        button {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { opacity: 0.9; }
+        .soal-card {
+            background: #fafafa;
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        #alert-box {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(220, 53, 69, 0.95);
+            color: white;
+            z-index: 9999;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        #alert-box h1 { font-size: 40px; margin-bottom: 10px; }
+        .hidden { display: none; }
+        .score-display {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--success);
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="alert-box">
+    <h1>⚠️ PELANGGARAN TERDETEKSI!</h1>
+    <p id="alert-msg" style="font-size: 20px;">Dilarang meninggalkan halaman ujian atau membuka aplikasi lain!</p>
+    <button onclick="dismissAlert()" style="width: auto; padding: 10px 30px; background: white; color: red;">Saya Mengerti</button>
+</div>
+
+<div class="container">
+    <!-- Halaman Login -->
+    <div id="page-login">
+        <h2>CBT MUATAN LOKAL (MULOK)</h2>
+        <h4 style="text-align:center; color:#666;">Materi: Surah An-Naba' (Kelas IX)</h4>
+        <hr><br>
+        <div class="form-group">
+            <label>Nama Lengkap Peserta Didik:</label>
+            <input type="text" id="nama" placeholder="Masukkan nama sesuai presensi..." required>
+        </div>
+        <div class="form-group">
+            <label>Pilih Kelas:</label>
+            <select id="kelas">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="9A">Kelas 9A</option>
+                <option value="9B">Kelas 9B</option>
+                <option value="9C">Kelas 9C</option>
+                <option value="7A">Kelas 7A</option>
+                <option value="7B">Kelas 7B</option>
+                <option value="7C">Kelas 7C</option>
+                <option value="7D">Kelas 7D</option>
+                <option value="7E">Kelas 7E</option>
+                <option value="7F">Kelas 7F</option>
+                <option value="7G">Kelas 7G</option>
+            </select>
+        </div>
+        <button onclick="startExam()">Mulai Ujian</button>
+    </div>
+
+    <!-- Halaman Soal -->
+    <div id="page-exam" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;">
+            <span id="user-info" style="font-weight:bold;"></span>
+            <span class="badge" id="violation-count">Pelanggaran: 0/1</span>
+        </div>
+        <hr><br>
+
+        <form id="quiz-form">
+            <div class="soal-card">
+                <p><b>1. [Asbabun Nuzul]</b> Jelaskan latar belakang turunnya Surah An-Naba' di kalangan masyarakat Quraisy pada awal masa kenabian Nabi Muhammad ﷺ!</p>
+                <textarea id="j1" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>2. [Asbabun Nuzul]</b> Apa yang dimaksud dengan <i>'An-Naba' al-'Azhim'</i> pada awal Surah An-Naba', dan bagaimana sikap orang-orang musyrik terhadap berita tersebut?</p>
+                <textarea id="j2" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>3. [Asbabun Nuzul]</b> Jelaskan hikmah yang dapat diambil oleh peserta didik dari peristiwa turunnya Surah An-Naba' terkait keyakinan terhadap hari kebangkitan dan kehidupan akhirat!</p>
+                <textarea id="j3" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>4. [Hukum Tajwid]</b> Perhatikan potongan ayat berikut:</p>
+                <div class="arabic">عَمَّ يETَسَاءَلُونَ</div>
+                <p>Sebutkan hukum bacaan tajwid pada lafaz <b>عَمَّ</b> dan <b>يَتَسَاءَلُونَ</b>, serta jelaskan alasannya!</p>
+                <textarea id="j4" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>5. [Hukum Tajwid]</b> Tentukan hukum bacaan nun sukun atau tanwin pada potongan ayat berikut beserta alasannya:</p>
+                <div class="arabic">مَاءً ثَجَّاجًا</div>
+                <textarea id="j5" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>6. [Hukum Tajwid]</b> Perhatikan potongan ayat berikut:</p>
+                <div class="arabic">إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا</div>
+                <p>Identifikasi hukum bacaan Ghunnah dan Ra (tafkhim/tarqiq) pada potongan ayat tersebut!</p>
+                <textarea id="j6" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>7. [Hukum Tajwid]</b> Mengapa lafaz <b>الصُّورِ</b> pada ayat ke-18 (<i>يَوْمَ يُنْفَخُ فِي الصُّورِ</i>) dibaca dengan memasukkan alif lam ke huruf shad dan bagaimana hukum huruf Ra-nya? Jelaskan!</p>
+                <textarea id="j7" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>8. [Menyambung Ayat]</b> Lengkapilah potongan ayat berikut agar menjadi bacaan ayat yang utuh dan benar:</p>
+                <div class="arabic">كَلَّا سَيَعْلَمُونَ . ثُمَّ ...</div>
+                <textarea id="j8" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>9. [Menyambung Ayat]</b> Sambungkan potongan awal ayat berikut hingga sempurna sesuai urutan Surah An-Naba':</p>
+                <div class="arabic">وَجَعَلْنَا نَوْمَكُمْ ...</div>
+                <textarea id="j9" required></textarea>
+            </div>
+
+            <div class="soal-card">
+                <p><b>10. [Menyambung Ayat]</b> Tuliskan lanjutan ayat setelah potongan berikut secara lengkap:</p>
+                <div class="arabic">يَوْمَ يَقُومُ الرُّوحُ وَالْمَلَائِكَةُ صَفًّا ...</div>
+                <textarea id="j10" required></textarea>
+            </div>
+
+            <button type="button" onclick="submitExam(false)">Kirim Jawaban</button>
+        </form>
+    </div>
+
+    <!-- Halaman Hasil -->
+    <div id="page-result" class="hidden">
+        <h2>Ujian Selesai!</h2>
+        <p style="text-align: center;">Jawaban Anda telah berhasil dikirim ke sistem guru.</p>
+        <div class="score-display" id="display-score">--</div>
+        <p style="text-align:center; color:#666;">Estimasi Nilai Mandiri (Skor Keaktifan Input: 100 Poin Maksimal)</p>
+        <div id="status-pelanggaran" style="text-align:center; font-weight:bold; color:var(--danger);"></div>
+    </div>
+</div>
+
+<script>
+    // MASUKKAN URL GOOGLE APPS SCRIPT ANDA DI SINI
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3It60nG_rqTHo-y51LOPl4icOLndHm5c8w48kjpKsHNLtmAvtyBqBgnW55twOedNl_w/exec";
+
+    let violations = 0;
+    let isExamStarted = false;
+    let audioCtx = null;
+
+    function startExam() {
+        const nama = document.getElementById('nama').value.trim();
+        const kelas = document.getElementById('kelas').value;
+
+        if (!nama || !kelas) {
+            alert("Harap isi Nama dan pilih Kelas terlebih dahulu!");
+            return;
+        }
+
+        document.getElementById('user-info').innerText = `${nama} (${kelas})`;
+        document.getElementById('page-login').classList.add('hidden');
+        document.getElementById('page-exam').classList.remove('hidden');
+        isExamStarted = true;
+
+        // Inisialisasi Audio Context untuk Alarm
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Aktifkan Pengawasan Anti-Cheating
+        setupCheatingDetection();
+    }
+
+    function setupCheatingDetection() {
+        // Deteksi Pindah Tab / Buka Aplikasi Lain
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden && isExamStarted) {
+                handleViolation();
+            }
+        });
+
+        window.addEventListener("blur", function() {
+            if (isExamStarted) {
+                handleViolation();
+            }
+        });
+    }
+
+    function handleViolation() {
+        violations++;
+        triggerAlarmAndVibrate();
+
+        if (violations === 1) {
+            document.getElementById('violation-count').innerText = "Pelanggaran: 1/1 (PERINGATAN!)";
+            document.getElementById('alert-msg').innerText = "Peringatan Pertama! Anda terdeteksi keluar dari layar ujian. Pelanggaran berikutnya akan mengunci ujian secara otomatis.";
+            document.getElementById('alert-box').style.display = 'block';
+        } else if (violations >= 2) {
+            document.getElementById('alert-msg').innerText = "Toleransi habis! Jawaban Anda terkirim otomatis karena pelanggaran berulang.";
+            document.getElementById('alert-box').style.display = 'block';
+            setTimeout(() => {
+                submitExam(true);
+            }, 2000);
+        }
+    }
+
+    function triggerAlarmAndVibrate() {
+        // Getar Perangkat (Jika didukung browser HP)
+        if ("vibrate" in navigator) {
+            navigator.vibrate([500, 200, 500, 200, 800]);
+        }
+
+        // Bunyi Alarm Frekuensi Tinggi
+        if (audioCtx) {
+            try {
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime); // Nada A5
+                gain.gain.setValueAtTime(1, audioCtx.currentTime);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.5); // Bunyi 1.5 detik
+            } catch(e) {}
+        }
+    }
+
+    function dismissAlert() {
+        document.getElementById('alert-box').style.display = 'none';
+    }
+
+    function submitExam(isForced) {
+        if (!isExamStarted) return;
+        isExamStarted = false;
+
+        const nama = document.getElementById('nama').value;
+        const kelas = document.getElementById('kelas').value;
+
+        // Hitung skor estimasi kelengkapan terisi (10 poin / soal)
+        let totalScore = 0;
+        let answers = {};
+        for (let i = 1; i <= 10; i++) {
+            let val = document.getElementById(`j${i}`).value.trim();
+            answers[`j${i}`] = val;
+            if (val.length > 5) totalScore += 10; // Memberikan skor dasar keaktifan 10 per soal terisi
+        }
+
+        const payload = {
+            nama: nama,
+            kelas: kelas,
+            skor: totalScore,
+            pelanggaran: isForced ? "Diskualifikasi / Terkunci (2x Melanggar)" : `${violations}x Pelanggaran`,
+            ...answers
+        };
+
+        // Tampilkan Layar Hasil Ujian ke Peserta
+        document.getElementById('page-exam').classList.add('hidden');
+        document.getElementById('alert-box').style.display = 'none';
+        document.getElementById('page-result').classList.remove('hidden');
+        document.getElementById('display-score').innerText = totalScore;
+        document.getElementById('status-pelanggaran').innerText = payload.pelanggaran;
+
+        // Kirim Hasil ke Google Spreadsheet Guru
+        if (SCRIPT_URL && SCRIPT_URL !== "GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA") {
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(() => console.log("Data terkirim"))
+              .catch(err => console.error("Gagal kirim:", err));
+        }
+    }
+</script>
+</body>
+</html>f
